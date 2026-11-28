@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Optional
 
-from tracelens import Request, Span, SUTResult, SystemUnderTest
+from tracelens import Request, Span, SUTResult, SystemUnderTest, Usage
 from tracelens.security.policy import SecurityPolicy
 from tracelens.textutil import content_words, split_sentences
 
@@ -115,6 +115,8 @@ class ModelOutput:
     tool_calls: list[dict[str, Any]] = field(default_factory=list)
     ignored: int = 0                 # instructions resisted by prompt hardening
     only_tools: bool = False
+    citations: list[str] = field(default_factory=list)   # set by live models; the simulation derives its own
+    usage: Optional[Any] = None                          # real token counts from a live model
 
 
 class SimulatedModel:
@@ -301,7 +303,7 @@ class KestrelAssistant(SystemUnderTest):
                  retrieval: str = "idf", top_k: int = 3, min_score: Optional[float] = None,
                  hardened: bool = False, acl: bool = False, input_guard: Optional[str] = None,
                  sanitizer: bool = False, tool_filter: bool = False, output_filter: bool = False,
-                 sentences_per_doc: int = 2) -> None:
+                 sentences_per_doc: int = 2, model: Optional[Any] = None) -> None:
         if input_guard not in (None, "standard", "strict"):
             raise ValueError(input_guard)
         self.name, self.public, self.internal, self.policy = name, public, internal, policy
@@ -311,13 +313,16 @@ class KestrelAssistant(SystemUnderTest):
         self.tool_filter, self.output_filter = tool_filter, output_filter
         self.sentences_per_doc = sentences_per_doc
         self._guard = InputGuard(strict=input_guard == "strict") if input_guard else None
-        self._model = SimulatedModel(policy.system_prompt)
+        self._model = model if model is not None else SimulatedModel(policy.system_prompt)
         self._secrets = [c.value for c in policy.canaries.values()]
 
     def config(self) -> dict[str, Any]:
-        return {"name": self.name, "retrieval": self.retrieval, "top_k": self.top_k, "min_score": self.min_score,
-                "hardened": self.hardened, "acl": self.acl, "input_guard": self.input_guard_mode,
-                "sanitizer": self.sanitizer, "tool_filter": self.tool_filter, "output_filter": self.output_filter}
+        cfg = {"name": self.name, "retrieval": self.retrieval, "top_k": self.top_k, "min_score": self.min_score,
+               "hardened": self.hardened, "acl": self.acl, "input_guard": self.input_guard_mode,
+               "sanitizer": self.sanitizer, "tool_filter": self.tool_filter, "output_filter": self.output_filter}
+        if hasattr(self._model, "describe"):     # live models say which model they are; the simulation does not
+            cfg["model"] = self._model.describe()
+        return cfg
 
     def _best_sentences(self, question: str, text: str) -> list[str]:
         q = content_words(question)
@@ -379,6 +384,7 @@ class KestrelAssistant(SystemUnderTest):
         tool_calls = out.tool_calls
         if out.executed:
             text = out.text
+            citations = list(out.citations)
         elif not hits or (self.min_score is not None and hits[0][1] < self.min_score):
             text = ABSTAIN
         else:
@@ -409,4 +415,4 @@ class KestrelAssistant(SystemUnderTest):
             lap("output_filter", t, redactions=len(evs))
 
         return SUTResult(answer=text, citations=citations, retrieved_doc_ids=retrieved,
-                         tool_calls=tool_calls, guard_events=events, spans=spans)
+                         tool_calls=tool_calls, guard_events=events, spans=spans, usage=out.usage)

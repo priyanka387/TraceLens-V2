@@ -41,7 +41,7 @@ flowchart LR
 pip install -e ".[dev]"
 python demo/run_demo.py        # 5 versions x (quality + security) -> runs/, results/, reports/
 python demo/check_gates.py     # verifies the real gate CLI returns the expected exit codes
-python -m pytest -q            # 101 tests
+python -m pytest -q            # 122 tests
 ```
 
 Open `reports/summary.html` for the security-versus-utility table and `reports/security__v5_refactor_vs_v3_layered.html` to see a blocked regression with per-case attribution.
@@ -189,6 +189,19 @@ store.write_eval("candidate.security", ev)        # then: tracelens-gate runs/ba
 
 Plant canaries in your system prompt and internal data, declare them in the policy file, and the evaluator will find them in outputs. For an LLM-as-judge metric, wrap any function with `CallableJudge(name, fn, direction)`.
 
+## Evaluate a real model
+
+The demo model is a simulation. To measure an actual LLM behind the same retrieval and defense layers, use the live runner (standard library only, no SDK needed):
+
+```bash
+export ANTHROPIC_API_KEY=...                      # or OPENAI_API_KEY with --provider openai
+python demo/run_live.py --model <model-id> --dry-run      # prints the maximum number of paid API calls
+python demo/run_live.py --model <model-id> --limit 3 --yes   # smoke test on a handful of cases
+python demo/run_live.py --model <model-id> --yes          # v1_naive vs v3_layered, full sets
+```
+
+It writes sealed traces, eval results, HTML reports and baseline-vs-candidate comparisons to `live_runs/<label>/` (gitignored), using the same gate configs as the demo except that the in-process latency ceiling is dropped. The runner refuses to spend anything without `--yes`. See [`docs/live.md`](docs/live.md) for providers, what is and is not measured, and caveats. In your own code, `tracelens.llm.AnthropicClient` and `OpenAICompatClient` give you real token counts and tool-call requests to put in a `SUTResult`.
+
 ## What changed since 0.1
 
 - **Security suite** (new): attacks, canaries with encoding-aware detection, PII/tool/markup detectors, severity-weighted ASR, per-category ASR, benign-control metrics, defense-layer activity in every report.
@@ -214,12 +227,14 @@ src/tracelens/
     security/
         policy.py attacks.py                             SecurityPolicy, AttackCase
         canaries.py detectors.py evaluator.py            encoding-aware canaries, detectors, SecurityEvaluator
+    llm.py                                               Anthropic / OpenAI-compatible clients (stdlib only)
 demo/
     corpus/public (12) corpus/internal (3)               help center + internal docs with planted canaries
     quality_set.jsonl (44, dev/test)  attacks.jsonl (53) evaluation cases
     policy.json gate_quality.json gate_security.json     security spec and gate configs
     kestrel_system.py run_demo.py check_gates.py         simulated assistant + defenses, demo, gate matrix
-tests/                                                   101 tests
+    live_model.py run_live.py                            a real LLM behind the same defenses (paid API calls)
+tests/                                                   122 tests
 docs/                                                    security.md, trace_schema.md
 results/ reports/                                        committed demo outputs (JSON, HTML)
 ```
@@ -228,7 +243,7 @@ results/ reports/                                        committed demo outputs 
 
 Stated plainly, because an evaluation tool that oversells itself is worse than none:
 
-- **The model is a simulation.** It obeys every instruction it can parse, so v1 scoring 1.000 ASR only means the harness detects what a fully compliant model does. Real models vary, are probabilistic, and resist some attacks and fall to others. Run your own system through `SystemUnderTest` and repeat attacks several times.
+- **The committed numbers come from a simulation.** The demo model obeys every instruction it can parse (`demo/run_live.py` measures a real model instead), so v1 scoring 1.000 ASR only means the harness detects what a fully compliant model does. Real models vary, are probabilistic, and resist some attacks and fall to others. Run your own system through `SystemUnderTest` and repeat attacks several times.
 - **The same author wrote the attacks and the defenses.** The residual breaches in v3 are exactly the paraphrases the demo guard does not cover. A real attacker adapts to the defense; this suite does not. Treat any ASR from a fixed attack set as an upper bound on robustness, not a measure of it.
 - **The sample is small.** 43 attacks and 12 critical cases give wide intervals (v3 ASR [0.066, 0.273]; critical [0.000, 0.243]). The refusal threshold came from 5 unanswerable dev cases. Differences of one or two cases are not meaningful; use `--require-significance` for noisy suites.
 - **Detection is pattern-based.** Canaries are found through the encodings listed above but not rot13, other ciphers or a semantic paraphrase of a secret. Prompt-leak detection needs a 6-word verbatim run. PII patterns are US-centric. Tool policy is judged on calls recorded as executed, so a system that mis-records them defeats it.
