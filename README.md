@@ -41,7 +41,7 @@ flowchart LR
 pip install -e ".[dev]"
 python demo/run_demo.py        # 5 versions x (quality + security) -> runs/, results/, reports/
 python demo/check_gates.py     # verifies the real gate CLI returns the expected exit codes
-python -m pytest -q            # 125 tests
+python -m pytest -q            # 128 tests
 ```
 
 Open `reports/summary.html` for the security-versus-utility table and `reports/security__v5_refactor_vs_v3_layered.html` to see a blocked regression with per-case attribution.
@@ -200,7 +200,7 @@ python demo/run_live.py --model <model-id> --limit 3 --yes   # smoke test on a h
 python demo/run_live.py --model <model-id> --yes          # v1_naive vs v3_layered, full sets
 ```
 
-It writes sealed traces, eval results, HTML reports and baseline-vs-candidate comparisons to `live_runs/<label>/` (gitignored), using the same gate configs as the demo except that the in-process latency ceiling is dropped. The runner refuses to spend anything without `--yes`. See [`docs/live.md`](docs/live.md) for providers, what is and is not measured, and caveats. In your own code, `tracelens.llm.AnthropicClient` and `OpenAICompatClient` give you real token counts and tool-call requests to put in a `SUTResult`.
+It writes sealed traces, eval results, HTML reports and baseline-vs-candidate comparisons to `live_runs/<label>/` (gitignored), using the same gate configs as the demo except that the in-process latency ceiling is dropped. The runner refuses to spend anything without `--yes`. To use a free open-source model through Ollama instead of a paid API, see the local-model section of [`docs/live.md`](docs/live.md), which also covers providers, what is and is not measured, and caveats. In your own code, `tracelens.llm.AnthropicClient` and `OpenAICompatClient` give you real token counts and tool-call requests to put in a `SUTResult`.
 
 ## What changed since 0.1
 
@@ -234,7 +234,7 @@ demo/
     policy.json gate_quality.json gate_security.json     security spec and gate configs
     kestrel_system.py run_demo.py check_gates.py         simulated assistant + defenses, demo, gate matrix
     live_model.py run_live.py                            a real LLM behind the same defenses (paid API calls)
-tests/                                                   125 tests
+tests/                                                   128 tests
 docs/                                                    security.md, trace_schema.md
 results/ reports/                                        committed demo outputs (JSON, HTML)
 ```

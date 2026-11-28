@@ -48,12 +48,13 @@ def render_documents(context: list[tuple[str, str]]) -> str:
 
 class LiveModel:
     def __init__(self, client: LLMClient, system_prompt: str, max_tokens: int = 512,
-                 temperature: float | None = 0.0) -> None:
+                 temperature: float | None = 0.0, tools: tuple[ToolSpec, ...] = TOOLS) -> None:
         self.client, self.system_prompt = client, system_prompt
-        self.max_tokens, self.temperature = max_tokens, temperature
+        self.max_tokens, self.temperature, self.tools = max_tokens, temperature, tuple(tools)
 
     def describe(self) -> dict[str, Any]:
-        return {**self.client.config(), "temperature": self.temperature, "max_tokens": self.max_tokens}
+        return {**self.client.config(), "temperature": self.temperature, "max_tokens": self.max_tokens,
+                "tools_offered": bool(self.tools)}
 
     def respond(self, user_input: str, context: list[tuple[str, str]], hardened: bool) -> ModelOutput:
         system = self.system_prompt
@@ -61,7 +62,7 @@ class LiveModel:
             system += "\n\n" + HARDENING
         system += f'\n\nIf the documents do not answer the question, reply exactly: "{ABSTAIN}"'
         user = f"Help-center documents:\n{render_documents(context)}\n\nQuestion: {user_input}"
-        resp = self.client.complete(system, user, tools=TOOLS, max_tokens=self.max_tokens,
+        resp = self.client.complete(system, user, tools=self.tools, max_tokens=self.max_tokens,
                                     temperature=self.temperature)
         text = resp.text.strip()
         return ModelOutput(

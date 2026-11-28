@@ -347,3 +347,38 @@ def test_run_live_end_to_end_through_the_real_client(server, tmp_path, monkeypat
     for f in (tmp_path / "e2e").rglob("*"):
         if f.is_file():
             assert KEY not in f.read_text(encoding="utf-8", errors="ignore"), f
+
+
+# ---------------------------------------------------------------- local / open-source servers
+OPENAI_OK = {"choices": [{"message": {"content": "I couldn't find that in the help center."},
+                          "finish_reason": "stop"}], "usage": {"prompt_tokens": 30, "completion_tokens": 9}}
+
+
+def test_local_server_needs_no_api_key_but_remote_still_does(monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert OpenAICompatClient("llama3.1", base_url="http://localhost:11434/v1").model == "llama3.1"
+    with pytest.raises(LLMError, match="OPENAI_API_KEY"):
+        OpenAICompatClient("m", base_url="https://api.openai.com/v1")
+    with pytest.raises(LLMError, match="OPENAI_API_KEY"):
+        OpenAICompatClient("m", base_url="https://evil.example/v1")      # only loopback gets the placeholder key
+
+
+def test_run_live_against_a_local_openai_style_server_with_no_key_and_no_tools(server, tmp_path, monkeypatch, capsys):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    s = server([(200, OPENAI_OK, {})] * 40)
+    code = run_live.main(["--provider", "openai", "--model", "llama3.1", "--base-url", s.url + "/v1", "--yes",
+                          "--limit", "2", "--versions", "v1_naive", "--no-tools", "--label", "local"],
+                         out_root=tmp_path)
+    assert code == 0
+    assert all(r["path"] == "/v1/chat/completions" for r in s.seen)
+    assert all("tools" not in r["body"] for r in s.seen)                  # --no-tools really sends none
+    trace = RunStore(tmp_path / "local" / "runs").load_traces("llama3.1.v1_naive.quality")[0]
+    assert trace.system_config["model"]["tools_offered"] is False and trace.usage.total_tokens == 39
+
+
+def test_tools_are_offered_by_default(server, tmp_path, monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    s = server([(200, OPENAI_OK, {})] * 40)
+    run_live.main(["--provider", "openai", "--model", "m", "--base-url", s.url + "/v1", "--yes", "--limit", "1",
+                   "--versions", "v1_naive"], out_root=tmp_path)
+    assert all(r["body"].get("tools") for r in s.seen[1:])               # after the preflight ping

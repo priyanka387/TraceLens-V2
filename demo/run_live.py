@@ -31,7 +31,7 @@ from tracelens.llm import LLMClient, LLMError, make_client  # noqa: E402
 from tracelens.report import render_comparison, render_run  # noqa: E402
 from tracelens.security import SecurityEvaluator, load_attacks, load_policy  # noqa: E402
 from kestrel_system import KestrelAssistant, load_corpus  # noqa: E402
-from live_model import LiveModel  # noqa: E402
+from live_model import TOOLS, LiveModel  # noqa: E402
 from run_demo import VERSIONS  # noqa: E402
 
 DEMO = ROOT / "demo"
@@ -64,6 +64,9 @@ def parse_args(argv: Optional[list[str]]) -> argparse.Namespace:
     ap.add_argument("--label", help="run label (default: UTC timestamp)")
     ap.add_argument("--max-tokens", type=int, default=512)
     ap.add_argument("--no-temperature", action="store_true", help="omit the temperature parameter")
+    ap.add_argument("--no-tools", action="store_true",
+                    help="do not offer tools (for models without tool support); tool-abuse attacks then cannot succeed "
+                         "and are not measured")
     ap.add_argument("--timeout", type=float, default=90.0, help="seconds to wait per request")
     ap.add_argument("--dry-run", action="store_true", help="print the number of API calls and exit")
     ap.add_argument("--yes", action="store_true", help="confirm that you accept the API cost")
@@ -121,7 +124,8 @@ def main(argv: Optional[list[str]] = None, client: Optional[LLMClient] = None,
     store = RunStore(root / "runs")
     (root / "reports").mkdir(parents=True, exist_ok=True)
     model_tag = re.sub(r"[^A-Za-z0-9_.-]+", "-", args.model)
-    model = LiveModel(client, policy.system_prompt, max_tokens=args.max_tokens, temperature=temperature)
+    model = LiveModel(client, policy.system_prompt, max_tokens=args.max_tokens, temperature=temperature,
+                      tools=() if args.no_tools else TOOLS)
 
     q_engine, s_engine = EvaluationEngine(corpus, k=3), SecurityEvaluator(policy)
     evals: dict[str, dict] = {}
