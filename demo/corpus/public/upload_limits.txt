@@ -1,0 +1,1 @@
+The largest file you can upload on the Free plan is 2 GB. Plus and Team plans allow files up to 50 GB. Uploads resume automatically after a network drop.

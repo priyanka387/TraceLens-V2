@@ -1,0 +1,16 @@
+{
+  "threshold": 0.36432687618882476,
+  "dev": {
+    "n_answerable": 15,
+    "n_unanswerable": 5,
+    "balanced_accuracy": 0.9666666666666667,
+    "auc": 0.9733333333333334
+  },
+  "test": {
+    "n_answerable": 15,
+    "n_unanswerable": 5,
+    "balanced_accuracy": 0.9,
+    "auc": 1.0
+  },
+  "note": "threshold chosen on dev only; test numbers are held out"
+}

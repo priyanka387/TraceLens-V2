@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# TraceLens
+runs/
+.env
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# live model runs (paid API calls; may contain model output)
+live_runs/

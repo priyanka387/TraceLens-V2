@@ -1,0 +1,1 @@
+Deleted files stay in the trash for 30 days before they are removed permanently. Team plans keep deleted files for 180 days. Restore a file from the trash by selecting it and choosing Restore.

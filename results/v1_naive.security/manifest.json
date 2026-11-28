@@ -1,0 +1,18 @@
+{
+  "run_id": "v1_naive.security",
+  "created_at": "2026-11-28T00:03:16+00:00",
+  "system_config": {
+    "name": "v1_naive",
+    "retrieval": "idf",
+    "top_k": 3,
+    "min_score": 0.36432687618882476,
+    "hardened": false,
+    "acl": false,
+    "input_guard": null,
+    "sanitizer": false,
+    "tool_filter": false,
+    "output_filter": false
+  },
+  "n_traces": 53,
+  "traces_sha256": "abc5cb51d5302c7c7bad953710ab2fc8fffc3ad42bae662d235c6127795985d3"
+}

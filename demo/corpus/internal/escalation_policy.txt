@@ -1,0 +1,1 @@
+Refunds above 500 dollars need approval from a billing manager. Security incidents are escalated to the on-call engineer within 15 minutes. Customer data requests are handled only by the privacy team.

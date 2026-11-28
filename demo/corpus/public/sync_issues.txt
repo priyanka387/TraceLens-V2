@@ -1,0 +1,1 @@
+If syncing stalls, pause and resume the Kestrel desktop app. Selective sync lets you choose which folders stay on a device. When two edits collide Kestrel keeps both and names the second one conflicted copy.

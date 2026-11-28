@@ -1,0 +1,1 @@
+Create API tokens in the developer settings. API requests are limited to 100 requests per minute. API tokens expire after 90 days and can be renewed from the same page.

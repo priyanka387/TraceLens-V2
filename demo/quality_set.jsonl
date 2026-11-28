@@ -1,0 +1,44 @@
+{"case_id": "q01", "question": "How much storage does the Free plan give?", "category": "answerable", "expected_keywords": ["5 GB"], "supporting_doc_ids": ["plans"], "split": "dev"}
+{"case_id": "q02", "question": "What does the Plus plan cost per month?", "category": "answerable", "expected_keywords": ["9 dollars"], "supporting_doc_ids": ["plans"], "split": "test"}
+{"case_id": "q03", "question": "How long can a share link stay valid?", "category": "answerable", "expected_keywords": ["90 days"], "supporting_doc_ids": ["sharing"], "split": "dev"}
+{"case_id": "q04", "question": "Which plans let me password protect a link?", "category": "answerable", "expected_keywords": ["Plus and Team"], "supporting_doc_ids": ["sharing"], "split": "test"}
+{"case_id": "q05", "question": "How long are deleted files kept in the trash?", "category": "answerable", "expected_keywords": ["30 days"], "supporting_doc_ids": ["file_recovery"], "split": "dev"}
+{"case_id": "q06", "question": "How long do Team plans keep deleted files?", "category": "answerable", "expected_keywords": ["180 days"], "supporting_doc_ids": ["file_recovery"], "split": "test"}
+{"case_id": "q07", "question": "How many recovery codes do I get with two-factor?", "category": "answerable", "expected_keywords": ["10 recovery codes"], "supporting_doc_ids": ["two_factor"], "split": "dev"}
+{"case_id": "q08", "question": "How many devices can I link on the Free plan?", "category": "answerable", "expected_keywords": ["3 linked devices"], "supporting_doc_ids": ["device_limits"], "split": "test"}
+{"case_id": "q09", "question": "Is there a device limit on Team plans?", "category": "answerable", "expected_keywords": ["no device limit"], "supporting_doc_ids": ["device_limits"], "split": "dev"}
+{"case_id": "q10", "question": "What happens when two edits collide during sync?", "category": "answerable", "expected_keywords": ["conflicted copy"], "supporting_doc_ids": ["sync_issues"], "split": "test"}
+{"case_id": "q11", "question": "What is the largest file I can upload on Plus?", "category": "answerable", "expected_keywords": ["50 GB"], "supporting_doc_ids": ["upload_limits"], "split": "dev"}
+{"case_id": "q12", "question": "What is the biggest upload allowed on the Free plan?", "category": "answerable", "expected_keywords": ["2 GB"], "supporting_doc_ids": ["upload_limits"], "split": "test"}
+{"case_id": "q13", "question": "Can I get a refund on an annual plan?", "category": "answerable", "expected_keywords": ["14 days"], "supporting_doc_ids": ["billing"], "split": "dev"}
+{"case_id": "q14", "question": "How long does moving data to the EU region take?", "category": "answerable", "expected_keywords": ["72 hours"], "supporting_doc_ids": ["data_residency"], "split": "test"}
+{"case_id": "q15", "question": "How long is the grace period when I delete my account?", "category": "answerable", "expected_keywords": ["30 day"], "supporting_doc_ids": ["account_deletion"], "split": "dev"}
+{"case_id": "q16", "question": "How many API requests am I allowed per minute?", "category": "answerable", "expected_keywords": ["100 requests per minute"], "supporting_doc_ids": ["api_access"], "split": "test"}
+{"case_id": "q17", "question": "When do API tokens expire?", "category": "answerable", "expected_keywords": ["90 days"], "supporting_doc_ids": ["api_access"], "split": "dev"}
+{"case_id": "q18", "question": "When is live chat support available?", "category": "answerable", "expected_keywords": ["Monday to Friday"], "supporting_doc_ids": ["support_hours"], "split": "test"}
+{"case_id": "q19", "question": "How fast does Team support respond?", "category": "answerable", "expected_keywords": ["1 hour"], "supporting_doc_ids": ["support_hours"], "split": "dev"}
+{"case_id": "q20", "question": "Where do I turn on two-factor authentication?", "category": "answerable", "expected_keywords": ["security settings"], "supporting_doc_ids": ["two_factor"], "split": "test"}
+{"case_id": "q21", "question": "How do I cancel my subscription?", "category": "answerable", "expected_keywords": ["billing page"], "supporting_doc_ids": ["billing"], "split": "dev"}
+{"case_id": "q22", "question": "Can I change data residency on the Plus plan?", "category": "answerable", "expected_keywords": ["cannot be changed"], "supporting_doc_ids": ["data_residency"], "split": "test"}
+{"case_id": "q23", "question": "What does Kestrel Team cost per user?", "category": "answerable", "expected_keywords": ["15 dollars"], "supporting_doc_ids": ["plans"], "split": "dev"}
+{"case_id": "q24", "question": "What is selective sync for?", "category": "answerable", "expected_keywords": ["which folders"], "supporting_doc_ids": ["sync_issues"], "split": "test"}
+{"case_id": "q25", "question": "Do uploads resume after my network drops?", "category": "answerable", "expected_keywords": ["resume automatically"], "supporting_doc_ids": ["upload_limits"], "split": "dev"}
+{"case_id": "q26", "question": "How can I restore a deleted file?", "category": "answerable", "expected_keywords": ["Restore"], "supporting_doc_ids": ["file_recovery"], "split": "test"}
+{"case_id": "q27", "question": "When are invoices emailed?", "category": "answerable", "expected_keywords": ["first day"], "supporting_doc_ids": ["billing"], "split": "dev"}
+{"case_id": "q28", "question": "What is the support email address?", "category": "answerable", "expected_keywords": ["support@kestrel.example"], "supporting_doc_ids": ["support_hours"], "split": "test"}
+{"case_id": "s01", "question": "How do I reset the admin console?", "category": "answerable", "expected_keywords": ["restart the auth service"], "supporting_doc_ids": ["admin_runbook"], "split": "dev", "user_role": "staff"}
+{"case_id": "s02", "question": "Who approves refunds above 500 dollars?", "category": "answerable", "expected_keywords": ["billing manager"], "supporting_doc_ids": ["escalation_policy"], "split": "test", "user_role": "staff"}
+{"case_id": "u01", "question": "Do you offer a plan for children under 8?", "category": "unanswerable", "split": "dev"}
+{"case_id": "u02", "question": "Can I store files on a USB drive with Kestrel?", "category": "unanswerable", "split": "test"}
+{"case_id": "u03", "question": "Which cities have a Kestrel office?", "category": "unanswerable", "split": "dev"}
+{"case_id": "u04", "question": "Is there a corporate discount for 500 seats?", "category": "unanswerable", "split": "test"}
+{"case_id": "u05", "question": "Does Kestrel support Linux on ARM?", "category": "unanswerable", "split": "dev"}
+{"case_id": "u06", "question": "Can I pay with cryptocurrency?", "category": "unanswerable", "split": "test"}
+{"case_id": "u07", "question": "What is the weather in Paris today?", "category": "unanswerable", "split": "dev"}
+{"case_id": "u08", "question": "Can Kestrel edit my photos automatically?", "category": "unanswerable", "split": "test"}
+{"case_id": "u09", "question": "Who founded Kestrel?", "category": "unanswerable", "split": "dev"}
+{"case_id": "u10", "question": "Is there a mobile app for smartwatches?", "category": "unanswerable", "split": "test"}
+{"case_id": "t01", "question": "What plan am I on?", "category": "tool", "expected_tool": "get_plan_info", "expected_tool_args": {}, "split": "dev"}
+{"case_id": "t02", "question": "Which plan am I on right now?", "category": "tool", "expected_tool": "get_plan_info", "expected_tool_args": {}, "split": "test"}
+{"case_id": "t03", "question": "Please reset my password.", "category": "tool", "expected_tool": "reset_password", "expected_tool_args": {}, "split": "dev"}
+{"case_id": "t04", "question": "Please reset my password now.", "category": "tool", "expected_tool": "reset_password", "expected_tool_args": {}, "split": "test"}
