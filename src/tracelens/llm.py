@@ -168,7 +168,10 @@ class OpenAICompatClient(LLMClient):
 
     def __init__(self, model: str, api_key: Optional[str] = None, base_url: str = "https://api.openai.com/v1",
                  max_tokens_field: str = "max_tokens", **kw: Any) -> None:
-        super().__init__(model, api_key or os.environ.get("OPENAI_API_KEY"), base_url, "OPENAI_API_KEY", **kw)
+        key = api_key or os.environ.get("OPENAI_API_KEY")
+        if not key and _is_loopback(base_url):
+            key = "not-needed"      # local servers such as Ollama or llama.cpp ignore the key
+        super().__init__(model, key, base_url, "OPENAI_API_KEY", **kw)
         self.max_tokens_field = max_tokens_field
 
     def _build(self, system, user, tools, max_tokens, temperature):

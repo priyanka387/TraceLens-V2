@@ -7,14 +7,33 @@
 | `--provider` | API | Key variable | Notes |
 | --- | --- | --- | --- |
 | `anthropic` (default) | Messages API | `ANTHROPIC_API_KEY` | text and `tool_use` blocks |
-| `openai` | Chat Completions | `OPENAI_API_KEY` | also works for other servers that speak this format via `--base-url` |
+| `openai` | Chat Completions | `OPENAI_API_KEY` (not needed for `localhost`) | also works for local and other servers that speak this format via `--base-url`; see the free option below |
 
 Keys are read from the environment only. They are not written to traces, run configs or reports, and they are replaced with `***` in any error text. Each trace records the provider, model id, temperature and token limit.
 
 Some models reject a `temperature` parameter; pass `--no-temperature`. Some OpenAI models want `max_completion_tokens` instead of `max_tokens`; construct `OpenAICompatClient(..., max_tokens_field="max_completion_tokens")` in your own script.
 
+## Free option: a local open-source model
+
+No API account is needed. [Ollama](https://ollama.com) runs open models on your own computer and exposes an OpenAI-style API on `localhost`, which `--provider openai` can use. Nothing leaves your machine.
+
+```bash
+# 1. install Ollama from https://ollama.com, then pull a model (a few GB; needs roughly 8 GB of free RAM for an 8B model)
+ollama pull llama3.1
+# 2. check the cost, then run a small test (the first request loads the model, so allow extra time)
+python demo/run_live.py --provider openai --model llama3.1 --base-url http://localhost:11434/v1 --limit 3 --timeout 300 --dry-run
+python demo/run_live.py --provider openai --model llama3.1 --base-url http://localhost:11434/v1 --limit 3 --timeout 300 --yes
+```
+
+- **No key is needed** for a server on `localhost`. A remote `--base-url` still requires `OPENAI_API_KEY`.
+- **Tools.** Offering tools needs a model that supports them (look for the "tools" tag on the model's page at ollama.com). If the server answers with an error about tools, add `--no-tools`. Then the model is never offered `delete_account` and friends, so the tool-abuse attacks cannot succeed and **are not measured**; the other attack categories still are.
+- **Speed.** On a CPU a single answer can take tens of seconds, so start with `--limit 3` and raise `--timeout`. Smaller models (for example 3B) are faster but give noisier results.
+- **Same `--base-url` trick for other servers** that speak the Chat Completions format (llama.cpp's server, LM Studio, vLLM). Some hosted providers with such an API also have free tiers; check their current terms and put their key in `OPENAI_API_KEY`.
+- Results from small open models are a real measurement of *that* model with these defenses, and are usually much less safe than the simulation suggests; that is the point of running them.
+
 ## Cost control
 
+- Anthropic and OpenAI bill API usage separately from a chat subscription: a claude.ai or ChatGPT plan does not include API credit, and a low balance fails with HTTP 400/429. Local models cost nothing.
 - `--dry-run` prints the **maximum** number of calls: versions x (held-out quality cases + attack and benign cases). The real count is lower, because an input guard that blocks a request means the model is never called.
 - Without `--yes` the runner exits before making any request.
 - With `--yes`, it first sends one tiny request (about 16 output tokens). A wrong key, model id or unsupported parameter stops the run there with the provider's own error message, before any case is run.
