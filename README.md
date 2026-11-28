@@ -41,7 +41,7 @@ flowchart LR
 pip install -e ".[dev]"
 python demo/run_demo.py        # 5 versions x (quality + security) -> runs/, results/, reports/
 python demo/check_gates.py     # verifies the real gate CLI returns the expected exit codes
-python -m pytest -q            # 122 tests
+python -m pytest -q            # 125 tests
 ```
 
 Open `reports/summary.html` for the security-versus-utility table and `reports/security__v5_refactor_vs_v3_layered.html` to see a blocked regression with per-case attribution.
@@ -234,7 +234,7 @@ demo/
     policy.json gate_quality.json gate_security.json     security spec and gate configs
     kestrel_system.py run_demo.py check_gates.py         simulated assistant + defenses, demo, gate matrix
     live_model.py run_live.py                            a real LLM behind the same defenses (paid API calls)
-tests/                                                   122 tests
+tests/                                                   125 tests
 docs/                                                    security.md, trace_schema.md
 results/ reports/                                        committed demo outputs (JSON, HTML)
 ```
