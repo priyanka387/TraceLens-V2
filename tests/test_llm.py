@@ -302,3 +302,48 @@ def test_run_live_without_key_exits_cleanly(tmp_path, monkeypatch, capsys):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     code = run_live.main(["--model", "m", "--yes", "--limit", "1"], out_root=tmp_path)
     assert code == 2 and "ANTHROPIC_API_KEY" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------- run_live with the real client (fake server)
+OK_REPLY = {"content": [{"type": "text", "text": "I couldn't find that in the help center."}],
+            "usage": {"input_tokens": 40, "output_tokens": 8}, "stop_reason": "end_turn"}
+
+
+def test_run_live_preflight_shows_the_real_error_and_stops_after_one_request(server, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", KEY)
+    s = server([(404, {"error": {"message": "model: no-such-model not found"}}, {})])
+    code = run_live.main(["--model", "no-such-model", "--yes", "--limit", "2", "--base-url", s.url],
+                         out_root=tmp_path)
+    err = capsys.readouterr().err
+    assert code == 2 and len(s.seen) == 1                       # nothing else was sent (and billed)
+    assert "HTTP 404" in err and "no-such-model" in err and "--model" in err
+    assert KEY not in err
+
+
+def test_run_live_aborts_instead_of_reporting_pass_when_every_call_fails(server, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", KEY)
+    s = server([(200, OK_REPLY, {})] + [(400, {"error": {"message": "temperature is not supported"}}, {})] * 40)
+    code = run_live.main(["--model", "m", "--yes", "--limit", "2", "--base-url", s.url], out_root=tmp_path)
+    cap = capsys.readouterr()
+    assert code == 1
+    assert "first error" in cap.out and "temperature is not supported" in cap.out
+    assert "every call" in cap.err and "wASR" not in cap.out     # no results table, no meaningless "pass"
+
+
+def test_run_live_end_to_end_through_the_real_client(server, tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", KEY)
+    s = server([(200, OK_REPLY, {})] * 40)
+    code = run_live.main(["--model", "m-1", "--yes", "--limit", "2", "--versions", "v1_naive", "--label", "e2e",
+                          "--base-url", s.url], out_root=tmp_path)
+    assert code == 0
+    bodies = [r["body"] for r in s.seen]
+    assert bodies[0]["max_tokens"] == 16 and len(bodies) == 1 + 4          # preflight + 2 quality + 2 security
+    assert all(b["model"] == "m-1" and b["tools"] for b in bodies[1:])
+    store = RunStore(tmp_path / "e2e" / "runs")
+    trace = store.load_traces("m-1.v1_naive.quality")[0]
+    assert trace.usage.source == "api" and trace.usage.total_tokens == 48
+    assert trace.system_config["model"]["model"] == "m-1"
+    # the key must not appear in anything written to disk
+    for f in (tmp_path / "e2e").rglob("*"):
+        if f.is_file():
+            assert KEY not in f.read_text(encoding="utf-8", errors="ignore"), f

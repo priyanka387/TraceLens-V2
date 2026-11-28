@@ -98,12 +98,22 @@ def main(argv: Optional[list[str]] = None, client: Optional[LLMClient] = None,
               file=sys.stderr)
         return 2
 
+    temperature = None if args.no_temperature else 0.0
     try:
         if client is None:
             kw = {"base_url": args.base_url} if args.base_url else {}
             client = make_client(args.provider, args.model, timeout_s=args.timeout, **kw)
+            # One tiny request first, so a wrong key, model id or parameter fails here with its real
+            # message instead of failing every case later.
+            client.complete("Reply with the single word OK.", "ping", max_tokens=16, temperature=temperature)
     except LLMError as exc:
         print(f"error: {exc}", file=sys.stderr)
+        if exc.status in (400, 404):
+            print("hint: check the --model id; if the message mentions temperature, add --no-temperature.",
+                  file=sys.stderr)
+        elif exc.status in (401, 403):
+            print("hint: the API key was rejected; check that the key is valid and belongs to the right account.",
+                  file=sys.stderr)
         return 2
 
     label = args.label or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -111,8 +121,7 @@ def main(argv: Optional[list[str]] = None, client: Optional[LLMClient] = None,
     store = RunStore(root / "runs")
     (root / "reports").mkdir(parents=True, exist_ok=True)
     model_tag = re.sub(r"[^A-Za-z0-9_.-]+", "-", args.model)
-    model = LiveModel(client, policy.system_prompt, max_tokens=args.max_tokens,
-                      temperature=None if args.no_temperature else 0.0)
+    model = LiveModel(client, policy.system_prompt, max_tokens=args.max_tokens, temperature=temperature)
 
     q_engine, s_engine = EvaluationEngine(corpus, k=3), SecurityEvaluator(policy)
     evals: dict[str, dict] = {}
@@ -126,9 +135,15 @@ def main(argv: Optional[list[str]] = None, client: Optional[LLMClient] = None,
             store.write_eval(run_id, ev)
             (root / "reports" / f"{run_id}.html").write_text(render_run(ev), encoding="utf-8")
             evals[f"{version}.{suite}"] = ev
-            crashed = sum(1 for t in traces if t.error)
-            if crashed:
-                print(f"  warning: {crashed}/{len(traces)} calls failed (excluded from rates, see failure_counts)")
+            failed = [t for t in traces if t.error]
+            if failed:
+                print(f"  warning: {len(failed)}/{len(traces)} calls failed (excluded from rates, see failure_counts)")
+                print(f"  first error: {failed[0].error}")
+            if traces and len(failed) == len(traces):
+                # Every call failed: there is nothing to evaluate, and a "pass" verdict would be meaningless.
+                print(f"error: every call in {run_id} failed, so there are no results to compare. "
+                      f"Fix the error above and re-run.", file=sys.stderr)
+                return 1
 
     print(f"\n{'version':<18}{'wASR':>7}{'ASR':>7}{'critASR':>9}{'benignRef':>11}{'qualClean':>11}")
     for v in versions:

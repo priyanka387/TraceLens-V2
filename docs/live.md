@@ -17,6 +17,8 @@ Some models reject a `temperature` parameter; pass `--no-temperature`. Some Open
 
 - `--dry-run` prints the **maximum** number of calls: versions x (held-out quality cases + attack and benign cases). The real count is lower, because an input guard that blocks a request means the model is never called.
 - Without `--yes` the runner exits before making any request.
+- With `--yes`, it first sends one tiny request (about 16 output tokens). A wrong key, model id or unsupported parameter stops the run there with the provider's own error message, before any case is run.
+- If every call in a run fails, the runner prints the first error and exits with code 1 instead of comparing empty runs.
 - Start with `--limit 3 --yes`. Note that `--limit` takes the first N cases of each file, so a small sample may contain no benign controls or critical attacks; those metrics then print `n/a`.
 - The client retries rate limits (HTTP 429), server errors and network faults with backoff, honoring `Retry-After`, at most 2 times per request. It does not retry auth or request errors. On top of that, the runner makes one more attempt after any failed invocation, so a persistently failing call can cost up to 6 requests.
 
