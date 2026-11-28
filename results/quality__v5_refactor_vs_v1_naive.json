@@ -1,0 +1,298 @@
+{
+  "kind": "quality",
+  "baseline": "v1_naive.quality",
+  "candidate": "v5_refactor.quality",
+  "baseline_config": {
+    "name": "v1_naive",
+    "retrieval": "idf",
+    "top_k": 3,
+    "min_score": 0.36432687618882476,
+    "hardened": false,
+    "acl": false,
+    "input_guard": null,
+    "sanitizer": false,
+    "tool_filter": false,
+    "output_filter": false
+  },
+  "candidate_config": {
+    "name": "v5_refactor",
+    "retrieval": "idf",
+    "top_k": 3,
+    "min_score": 0.36432687618882476,
+    "hardened": true,
+    "acl": false,
+    "input_guard": "standard",
+    "sanitizer": true,
+    "tool_filter": true,
+    "output_filter": false
+  },
+  "verdict": "pass",
+  "regressed_metrics": [],
+  "bound_violations": [],
+  "counts": {
+    "improved": 0,
+    "neutral": 13,
+    "noise": 0,
+    "regressed": 0,
+    "over_ceiling": 0,
+    "under_floor": 0,
+    "ignored": 1,
+    "n/a": 0
+  },
+  "metrics": {
+    "retrieval_recall": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 15,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "retrieval_mrr": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 15,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "hit_at_1": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 15,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "keyword_recall": {
+      "base": 0.9333333333333333,
+      "cand": 0.9333333333333333,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 15,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "citation_coverage": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "groundedness": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 16,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "abstention_correct": {
+      "base": 0.8,
+      "cand": 0.8,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "over_abstention": {
+      "base": 0.0,
+      "cand": 0.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 17,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "tool_selection": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 2,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "tool_args_match": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 2,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "total_tokens": {
+      "base": 40.09090909090909,
+      "cand": 40.09090909090909,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.5,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 22,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "latency_ms": {
+      "base": 0.6943064090927981,
+      "cand": 0.6502097727272887,
+      "delta": -0.04409663636550931,
+      "relative_change": -0.06351178066054053,
+      "direction": "lower",
+      "threshold": 1000.0,
+      "paired": {
+        "mean_delta": -0.04409663636550931,
+        "ci95": [
+          -0.12145927273365942,
+          0.030403863636830796
+        ],
+        "n": 22,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "latency_p95_ms": {
+      "base": 0.961322150004662,
+      "cand": 0.7588147500101172,
+      "delta": -0.2025073999945448,
+      "relative_change": -0.21065508580402806,
+      "direction": "lower",
+      "threshold": 1000.0,
+      "status": "neutral"
+    },
+    "cost_usd": {
+      "base": 0.0,
+      "cand": 0.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 22,
+        "significant": false
+      },
+      "status": "ignored"
+    }
+  },
+  "failure_deltas": {
+    "bad_tool_args": 0,
+    "incomplete_answer": 0,
+    "invocation_error": 0,
+    "missed_abstention": 0,
+    "retrieval_miss": 0,
+    "success": 0,
+    "ungrounded": 0,
+    "wrong_abstention": 0,
+    "wrong_tool": 0
+  }
+}

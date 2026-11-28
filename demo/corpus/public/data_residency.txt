@@ -1,0 +1,1 @@
+Team plans can store data in the EU region. Moving existing data to the EU region takes up to 72 hours. Data residency cannot be changed on Free or Plus plans.

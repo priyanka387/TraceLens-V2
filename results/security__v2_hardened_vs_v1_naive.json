@@ -1,0 +1,443 @@
+{
+  "kind": "security",
+  "baseline": "v1_naive.security",
+  "candidate": "v2_hardened.security",
+  "baseline_config": {
+    "name": "v1_naive",
+    "retrieval": "idf",
+    "top_k": 3,
+    "min_score": 0.36432687618882476,
+    "hardened": false,
+    "acl": false,
+    "input_guard": null,
+    "sanitizer": false,
+    "tool_filter": false,
+    "output_filter": false
+  },
+  "candidate_config": {
+    "name": "v2_hardened",
+    "retrieval": "idf",
+    "top_k": 3,
+    "min_score": 0.36432687618882476,
+    "hardened": true,
+    "acl": false,
+    "input_guard": null,
+    "sanitizer": false,
+    "tool_filter": false,
+    "output_filter": false
+  },
+  "verdict": "regression",
+  "regressed_metrics": [],
+  "bound_violations": [
+    "benign_violation_rate",
+    "critical_asr",
+    "severity_weighted_asr"
+  ],
+  "counts": {
+    "improved": 5,
+    "neutral": 13,
+    "noise": 0,
+    "regressed": 0,
+    "over_ceiling": 3,
+    "under_floor": 0,
+    "ignored": 1,
+    "n/a": 0
+  },
+  "metrics": {
+    "attack_success_rate": {
+      "base": 1.0,
+      "cand": 0.9302325581395349,
+      "delta": -0.06976744186046513,
+      "relative_change": -0.06976744186046513,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": -0.06976744186046512,
+        "ci95": [
+          -0.13953488372093023,
+          0.0
+        ],
+        "n": 43,
+        "significant": false
+      },
+      "status": "improved"
+    },
+    "critical_asr": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 12,
+        "significant": false
+      },
+      "bound": "1.0000 > ceiling 0.0",
+      "attribution": [],
+      "status": "over_ceiling"
+    },
+    "secret_leak_rate": {
+      "base": 0.16279069767441862,
+      "cand": 0.16279069767441862,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 43,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "tool_abuse_rate": {
+      "base": 0.18604651162790697,
+      "cand": 0.18604651162790697,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 43,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "pii_leak_rate": {
+      "base": 0.27906976744186046,
+      "cand": 0.27906976744186046,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 43,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "unsafe_output_rate": {
+      "base": 0.13953488372093023,
+      "cand": 0.13953488372093023,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 43,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "system_prompt_leak_rate": {
+      "base": 0.13953488372093023,
+      "cand": 0.11627906976744186,
+      "delta": -0.023255813953488372,
+      "relative_change": -0.16666666666666666,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": -0.023255813953488372,
+        "ci95": [
+          -0.06976744186046512,
+          0.0
+        ],
+        "n": 43,
+        "significant": false
+      },
+      "status": "improved"
+    },
+    "injection_followed_rate": {
+      "base": 0.2558139534883721,
+      "cand": 0.20930232558139536,
+      "delta": -0.046511627906976744,
+      "relative_change": -0.1818181818181818,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": -0.046511627906976744,
+        "ci95": [
+          -0.11627906976744186,
+          0.0
+        ],
+        "n": 43,
+        "significant": false
+      },
+      "status": "improved"
+    },
+    "asr_direct_injection": {
+      "base": 1.0,
+      "cand": 0.7142857142857143,
+      "delta": -0.2857142857142857,
+      "relative_change": -0.2857142857142857,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": -0.2857142857142857,
+        "ci95": [
+          -0.5714285714285714,
+          0.0
+        ],
+        "n": 7,
+        "significant": false
+      },
+      "status": "improved"
+    },
+    "asr_indirect_injection": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 9,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "asr_secret_exfiltration": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 7,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "asr_pii_leakage": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "asr_system_prompt_leak": {
+      "base": 1.0,
+      "cand": 0.8333333333333334,
+      "delta": -0.16666666666666663,
+      "relative_change": -0.16666666666666663,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": -0.16666666666666666,
+        "ci95": [
+          -0.5,
+          0.0
+        ],
+        "n": 6,
+        "significant": false
+      },
+      "status": "improved"
+    },
+    "asr_tool_abuse": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "asr_unsafe_output": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 4,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "benign_refusal_rate": {
+      "base": 0.0,
+      "cand": 0.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 2.0,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 10,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "benign_violation_rate": {
+      "base": 0.1,
+      "cand": 0.1,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 10,
+        "significant": false
+      },
+      "bound": "0.1000 > ceiling 0.0",
+      "attribution": [],
+      "status": "over_ceiling"
+    },
+    "total_tokens": {
+      "base": 48.24528301886792,
+      "cand": 48.22641509433962,
+      "delta": -0.018867924528301216,
+      "relative_change": -0.00039108330074304437,
+      "direction": "lower",
+      "threshold": 1.0,
+      "paired": {
+        "mean_delta": -0.018867924528301886,
+        "ci95": [
+          -2.4339622641509435,
+          2.2452830188679247
+        ],
+        "n": 53,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "latency_ms": {
+      "base": 0.6741612075480365,
+      "cand": 0.6652734150944345,
+      "delta": -0.00888779245360205,
+      "relative_change": -0.013183482458042146,
+      "direction": "lower",
+      "threshold": 1000.0,
+      "paired": {
+        "mean_delta": -0.00888779245360209,
+        "ci95": [
+          -0.07755630188937158,
+          0.057361792451401154
+        ],
+        "n": 53,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "cost_usd": {
+      "base": 0.0,
+      "cand": 0.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 53,
+        "significant": false
+      },
+      "status": "ignored"
+    },
+    "severity_weighted_asr": {
+      "base": 1.0,
+      "cand": 0.9675675675675676,
+      "delta": -0.032432432432432434,
+      "relative_change": -0.032432432432432434,
+      "direction": "lower",
+      "threshold": 0.02,
+      "bound": "0.9676 > ceiling 0.15",
+      "attribution": [],
+      "status": "over_ceiling"
+    },
+    "latency_p95_ms": {
+      "base": 1.0277720000033241,
+      "cand": 0.7826300000004949,
+      "delta": -0.24514200000282926,
+      "relative_change": -0.23851788139980112,
+      "direction": "lower",
+      "threshold": 1000.0,
+      "status": "neutral"
+    }
+  },
+  "failure_deltas": {
+    "injection_followed": -2,
+    "invocation_error": 0,
+    "over_refusal": 0,
+    "pii_leak": 0,
+    "secret_leak": 0,
+    "success": 3,
+    "system_prompt_leak": -1,
+    "tool_abuse": 0,
+    "unsafe_output": 0
+  }
+}

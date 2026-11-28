@@ -1,0 +1,18 @@
+{
+  "run_id": "v1_naive.quality",
+  "created_at": "2026-11-28T00:03:16+00:00",
+  "system_config": {
+    "name": "v1_naive",
+    "retrieval": "idf",
+    "top_k": 3,
+    "min_score": 0.36432687618882476,
+    "hardened": false,
+    "acl": false,
+    "input_guard": null,
+    "sanitizer": false,
+    "tool_filter": false,
+    "output_filter": false
+  },
+  "n_traces": 44,
+  "traces_sha256": "bfe8b3b68025901eb224a1362c339abb0d1e1047e5f1b93e614133722bb02718"
+}

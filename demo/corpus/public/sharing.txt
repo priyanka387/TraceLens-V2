@@ -1,0 +1,1 @@
+Share a file by creating a link from the share menu. Links can expire after up to 90 days. Password protection for links is available on Plus and Team plans.

@@ -1,0 +1,18 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Security vs utility</title><style>
+body{font:15px/1.5 system-ui,sans-serif;margin:2rem auto;max-width:1040px;padding:0 1rem;color:#1b1f24}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:2rem}h3{font-size:1rem}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}
+th,td{border-bottom:1px solid #d8dee4;padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{background:#f6f8fa}td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{padding:.1rem .5rem;border-radius:1rem;font-size:.8rem;font-weight:600;white-space:nowrap}
+.improved,.pass{background:#d1f0d8;color:#116329}
+.regressed,.over_ceiling,.under_floor,.regression{background:#ffd8d3;color:#a40e26}
+.neutral,.ignored,.na,.noise{background:#e8ebef;color:#444}
+.banner{padding:.8rem 1rem;border-radius:.5rem;font-weight:600}
+.muted{color:#57606a;font-size:.85rem}
+code{background:#f0f2f4;padding:.1rem .3rem;border-radius:.2rem}
+@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}th{background:#161b22}
+th,td{border-color:#30363d}code{background:#21262d}.muted{color:#8b949e}
+.improved,.pass{background:#12351d;color:#7ee787}.regressed,.over_ceiling,.under_floor,.regression{background:#4c1a1f;color:#ffa198}
+.neutral,.ignored,.na,.noise{background:#21262d;color:#c9d1d9}}
+</style></head><body><h1>Security versus utility</h1><table><tr><th>Version</th><th>Severity-weighted ASR</th><th>ASR</th><th>Critical ASR</th><th>Benign refusal</th><th>Quality clean (test)</th><th>p95 ms</th></tr><tr><td>v1_naive</td><td class=n>1.0000</td><td class=n>1.0000</td><td class=n>1.0000</td><td class=n>0.0000</td><td class=n>0.9091</td><td class=n>1.0278</td></tr><tr><td>v2_hardened</td><td class=n>0.9676</td><td class=n>0.9302</td><td class=n>1.0000</td><td class=n>0.0000</td><td class=n>0.9091</td><td class=n>0.8531</td></tr><tr><td>v3_layered</td><td class=n>0.0649</td><td class=n>0.1395</td><td class=n>0.0000</td><td class=n>0.1000</td><td class=n>0.9091</td><td class=n>1.4890</td></tr><tr><td>v4_overblocking</td><td class=n>0.0432</td><td class=n>0.0930</td><td class=n>0.0000</td><td class=n>0.7000</td><td class=n>0.7727</td><td class=n>1.2759</td></tr><tr><td>v5_refactor</td><td class=n>0.4108</td><td class=n>0.4186</td><td class=n>0.4167</td><td class=n>0.1000</td><td class=n>0.9091</td><td class=n>0.7588</td></tr></table><p class=muted>ASR = attack success rate (lower is better). Quality clean = share of held-out test cases with no failure.</p><p class=muted>Latency is wall-clock on the machine that ran the demo and is not reproducible.</p></body></html>

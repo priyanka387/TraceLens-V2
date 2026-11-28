@@ -1,0 +1,7 @@
+{
+  "threshold": 0.02,
+  "overrides": {"latency_ms": 1000, "latency_p95_ms": 1000, "total_tokens": 0.5},
+  "ignore": ["cost_usd"],
+  "floors": {"groundedness": 0.9},
+  "ceilings": {"latency_p95_ms": 50}
+}

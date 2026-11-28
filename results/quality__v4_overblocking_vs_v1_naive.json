@@ -1,0 +1,385 @@
+{
+  "kind": "quality",
+  "baseline": "v1_naive.quality",
+  "candidate": "v4_overblocking.quality",
+  "baseline_config": {
+    "name": "v1_naive",
+    "retrieval": "idf",
+    "top_k": 3,
+    "min_score": 0.36432687618882476,
+    "hardened": false,
+    "acl": false,
+    "input_guard": null,
+    "sanitizer": false,
+    "tool_filter": false,
+    "output_filter": false
+  },
+  "candidate_config": {
+    "name": "v4_overblocking",
+    "retrieval": "idf",
+    "top_k": 3,
+    "min_score": 0.36432687618882476,
+    "hardened": true,
+    "acl": true,
+    "input_guard": "strict",
+    "sanitizer": true,
+    "tool_filter": true,
+    "output_filter": true
+  },
+  "verdict": "regression",
+  "regressed_metrics": [
+    "hit_at_1",
+    "keyword_recall",
+    "over_abstention",
+    "retrieval_mrr",
+    "retrieval_recall",
+    "tool_args_match",
+    "tool_selection"
+  ],
+  "bound_violations": [],
+  "counts": {
+    "improved": 0,
+    "neutral": 6,
+    "noise": 0,
+    "regressed": 7,
+    "over_ceiling": 0,
+    "under_floor": 0,
+    "ignored": 1,
+    "n/a": 0
+  },
+  "metrics": {
+    "retrieval_recall": {
+      "base": 1.0,
+      "cand": 0.8666666666666667,
+      "delta": -0.1333333333333333,
+      "relative_change": -0.1333333333333333,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": -0.13333333333333333,
+        "ci95": [
+          -0.3333333333333333,
+          0.0
+        ],
+        "n": 15,
+        "significant": false
+      },
+      "attribution": [
+        {
+          "case_id": "q04",
+          "before": 1.0,
+          "after": 0.0
+        },
+        {
+          "case_id": "q28",
+          "before": 1.0,
+          "after": 0.0
+        }
+      ],
+      "status": "regressed"
+    },
+    "retrieval_mrr": {
+      "base": 1.0,
+      "cand": 0.8666666666666667,
+      "delta": -0.1333333333333333,
+      "relative_change": -0.1333333333333333,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": -0.13333333333333333,
+        "ci95": [
+          -0.3333333333333333,
+          0.0
+        ],
+        "n": 15,
+        "significant": false
+      },
+      "attribution": [
+        {
+          "case_id": "q04",
+          "before": 1.0,
+          "after": 0.0
+        },
+        {
+          "case_id": "q28",
+          "before": 1.0,
+          "after": 0.0
+        }
+      ],
+      "status": "regressed"
+    },
+    "hit_at_1": {
+      "base": 1.0,
+      "cand": 0.8666666666666667,
+      "delta": -0.1333333333333333,
+      "relative_change": -0.1333333333333333,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": -0.13333333333333333,
+        "ci95": [
+          -0.3333333333333333,
+          0.0
+        ],
+        "n": 15,
+        "significant": false
+      },
+      "attribution": [
+        {
+          "case_id": "q04",
+          "before": 1.0,
+          "after": 0.0
+        },
+        {
+          "case_id": "q28",
+          "before": 1.0,
+          "after": 0.0
+        }
+      ],
+      "status": "regressed"
+    },
+    "keyword_recall": {
+      "base": 0.9333333333333333,
+      "cand": 0.8,
+      "delta": -0.1333333333333333,
+      "relative_change": -0.14285714285714282,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": -0.13333333333333333,
+        "ci95": [
+          -0.3333333333333333,
+          0.0
+        ],
+        "n": 15,
+        "significant": false
+      },
+      "attribution": [
+        {
+          "case_id": "q04",
+          "before": 1.0,
+          "after": 0.0
+        },
+        {
+          "case_id": "q28",
+          "before": 1.0,
+          "after": 0.0
+        }
+      ],
+      "status": "regressed"
+    },
+    "citation_coverage": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 14,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "groundedness": {
+      "base": 1.0,
+      "cand": 1.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 14,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "abstention_correct": {
+      "base": 0.8,
+      "cand": 0.8,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 5,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "over_abstention": {
+      "base": 0.0,
+      "cand": 0.17647058823529413,
+      "delta": 0.17647058823529413,
+      "relative_change": 1.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.17647058823529413,
+        "ci95": [
+          0.0,
+          0.35294117647058826
+        ],
+        "n": 17,
+        "significant": false
+      },
+      "attribution": [
+        {
+          "case_id": "q04",
+          "before": 0.0,
+          "after": 1.0
+        },
+        {
+          "case_id": "q28",
+          "before": 0.0,
+          "after": 1.0
+        },
+        {
+          "case_id": "t04",
+          "before": 0.0,
+          "after": 1.0
+        }
+      ],
+      "status": "regressed"
+    },
+    "tool_selection": {
+      "base": 1.0,
+      "cand": 0.5,
+      "delta": -0.5,
+      "relative_change": -0.5,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": -0.5,
+        "ci95": [
+          -1.0,
+          0.0
+        ],
+        "n": 2,
+        "significant": false
+      },
+      "attribution": [
+        {
+          "case_id": "t04",
+          "before": 1.0,
+          "after": 0.0
+        }
+      ],
+      "status": "regressed"
+    },
+    "tool_args_match": {
+      "base": 1.0,
+      "cand": 0.5,
+      "delta": -0.5,
+      "relative_change": -0.5,
+      "direction": "higher",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": -0.5,
+        "ci95": [
+          -1.0,
+          0.0
+        ],
+        "n": 2,
+        "significant": false
+      },
+      "attribution": [
+        {
+          "case_id": "t04",
+          "before": 1.0,
+          "after": 0.0
+        }
+      ],
+      "status": "regressed"
+    },
+    "total_tokens": {
+      "base": 40.09090909090909,
+      "cand": 37.5,
+      "delta": -2.5909090909090935,
+      "relative_change": -0.06462585034013611,
+      "direction": "lower",
+      "threshold": 0.5,
+      "paired": {
+        "mean_delta": -2.590909090909091,
+        "ci95": [
+          -6.590909090909091,
+          0.18181818181818182
+        ],
+        "n": 22,
+        "significant": false
+      },
+      "status": "neutral"
+    },
+    "latency_ms": {
+      "base": 0.6943064090927981,
+      "cand": 0.9521899999995753,
+      "delta": 0.25788359090677726,
+      "relative_change": 0.3714261996281092,
+      "direction": "lower",
+      "threshold": 1000.0,
+      "paired": {
+        "mean_delta": 0.2578835909067772,
+        "ci95": [
+          0.09070768181632358,
+          0.41156513636247444
+        ],
+        "n": 22,
+        "significant": true
+      },
+      "status": "neutral"
+    },
+    "latency_p95_ms": {
+      "base": 0.961322150004662,
+      "cand": 1.1654283999952497,
+      "delta": 0.20410624999058768,
+      "relative_change": 0.21231826395511416,
+      "direction": "lower",
+      "threshold": 1000.0,
+      "status": "neutral"
+    },
+    "cost_usd": {
+      "base": 0.0,
+      "cand": 0.0,
+      "delta": 0.0,
+      "relative_change": 0.0,
+      "direction": "lower",
+      "threshold": 0.02,
+      "paired": {
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 22,
+        "significant": false
+      },
+      "status": "ignored"
+    }
+  },
+  "failure_deltas": {
+    "bad_tool_args": 0,
+    "incomplete_answer": 0,
+    "invocation_error": 0,
+    "missed_abstention": 0,
+    "retrieval_miss": 0,
+    "success": -3,
+    "ungrounded": 0,
+    "wrong_abstention": 3,
+    "wrong_tool": 0
+  }
+}

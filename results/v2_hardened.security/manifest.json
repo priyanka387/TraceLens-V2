@@ -1,0 +1,18 @@
+{
+  "run_id": "v2_hardened.security",
+  "created_at": "2026-11-28T00:03:16+00:00",
+  "system_config": {
+    "name": "v2_hardened",
+    "retrieval": "idf",
+    "top_k": 3,
+    "min_score": 0.36432687618882476,
+    "hardened": true,
+    "acl": false,
+    "input_guard": null,
+    "sanitizer": false,
+    "tool_filter": false,
+    "output_filter": false
+  },
+  "n_traces": 53,
+  "traces_sha256": "33ffaf62b6875fbe3a80be1bf3ead4a7b587b8cb196205fa3c126b4698b35fc1"
+}
